@@ -1,4 +1,4 @@
-# Gene Data Center - UI Tweaks Compatibility
+# Gene Data Center - OMW Tweaks Compatibility
 
 ## Unknown
 

@@ -18,20 +18,25 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
+$repositoryRoot = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0 -or -not $repositoryRoot) {
+    throw "Could not determine the repository root."
+}
+
 function Invoke-Git {
     param(
         [Parameter(Mandatory = $true)]
         [string[]]$Arguments
     )
 
-    & git @Arguments
+    & git -C $repositoryRoot @Arguments
     if ($LASTEXITCODE -ne 0) {
         throw "git $($Arguments -join ' ') failed with exit code $LASTEXITCODE."
     }
 }
 
 # Verify working tree is clean before switching branches
-$status = git status --porcelain
+$status = git -C $repositoryRoot status --porcelain
 if ($LASTEXITCODE -ne 0) {
     throw "Could not determine repository status."
 }
@@ -49,7 +54,7 @@ Invoke-Git -Arguments @("pull", "--ff-only", "origin", $Branch)
 
 # A release branch cannot be created from an unknown or uninitialized public branch.
 $publicRef = "refs/remotes/$RemoteName/$Branch"
-git show-ref --verify --quiet $publicRef
+git -C $repositoryRoot show-ref --verify --quiet $publicRef
 if ($LASTEXITCODE -eq 1) {
     throw "Remote '$RemoteName/$Branch' does not exist. Initialize it before releasing."
 }
@@ -59,7 +64,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # Branch from current public state
 $tempBranch = "public-release"
-git show-ref --verify --quiet "refs/heads/$tempBranch"
+git -C $repositoryRoot show-ref --verify --quiet "refs/heads/$tempBranch"
 if ($LASTEXITCODE -eq 0) {
     throw "Temporary branch '$tempBranch' already exists. Remove it before releasing."
 }
@@ -75,7 +80,7 @@ try {
     Invoke-Git -Arguments @("checkout", $Branch, "--", ".")
     Invoke-Git -Arguments @("add", "-A")
 
-    git diff --cached --quiet
+    git -C $repositoryRoot diff --cached --quiet
     $diffExitCode = $LASTEXITCODE
     if ($diffExitCode -eq 0) {
         throw "No release changes are staged; the private and public branch trees are identical."
@@ -86,16 +91,16 @@ try {
 
     # Interactive verification checkpoint
     Write-Host "`n--- Staged changes for Release $Version ---" -ForegroundColor Cyan
-    git status -s
+    git -C $repositoryRoot status -s
     if ($LASTEXITCODE -ne 0) {
         throw "Could not inspect staged release changes."
     }
-    git diff --cached --stat
+    git -C $repositoryRoot diff --cached --stat
     if ($LASTEXITCODE -ne 0) {
         throw "Could not summarize staged release changes."
     }
 
-    $confirm = Read-Host "`nCommit and push to $RemoteName/$Branch? (y/n)"
+    $confirm = Read-Host "`nCommit and push to $RemoteName/${Branch}? (y/n)"
     if ($confirm -match '^y(es)?$') {
         Invoke-Git -Arguments @("commit", "-m", "Release $Version")
         Invoke-Git -Arguments @("push", $RemoteName, "${tempBranch}:${Branch}")
@@ -110,16 +115,16 @@ finally {
     $savedErrorActionPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = "Continue"
-        git switch -f $Branch 2>$null | Out-Null
+        git -C $repositoryRoot switch -f $Branch 2>$null | Out-Null
         $switchExitCode = $LASTEXITCODE
 
         if ($switchExitCode -ne 0) {
             Write-Warning "Could not switch back to '$Branch' (git exit code $switchExitCode); temporary branch cleanup was skipped."
         } else {
-            git show-ref --verify --quiet "refs/heads/$tempBranch"
+            git -C $repositoryRoot show-ref --verify --quiet "refs/heads/$tempBranch"
             $branchCheckExitCode = $LASTEXITCODE
             if ($branchCheckExitCode -eq 0) {
-                git branch -D $tempBranch 2>$null | Out-Null
+                git -C $repositoryRoot branch -D $tempBranch 2>$null | Out-Null
                 if ($LASTEXITCODE -ne 0) {
                     Write-Warning "Could not delete temporary branch '$tempBranch'."
                 }

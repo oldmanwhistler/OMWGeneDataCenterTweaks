@@ -12,7 +12,7 @@ namespace GeneDataCenterOMWTweaks
         private const int BanksPerRow = 10;
         private const int PowerCells = 5;
 
-        [DebugAction("Gene Data Center UI Tweaks", "Spawn test lab", actionType = DebugActionType.ToolMap,
+        [DebugAction("Gene Data Center OMW Tweaks", "Spawn test lab", actionType = DebugActionType.ToolMap,
             allowedGameStates = AllowedGameStates.PlayingOnMap, requiresBiotech = true)]
         private static void Spawn()
         {

@@ -1,6 +1,6 @@
 # Features
 
-Gene Data Center - UI Tweaks changes the Gene Data Center mod. It needs RimWorld 1.7, Biotech, Harmony and Gene Data Center.
+Gene Data Center - OMW Tweaks changes the Gene Data Center mod. It needs RimWorld 1.7, Biotech, Harmony and Gene Data Center.
 
 ## Digitize genepack window
 
