@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+  <name>Gene Data Center - OMW Tweaks</name>
+  <packageId>oldmanwhistler.GeneDataCenterOMWTweaks</packageId>
+  <author>oldmanwhistler</author>
+  <description>Gene Data Center UI changes to add search, filters, hide and queue tools. Mod settings for adjusting speed settings</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>0.1.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>eclair155.genedatacenter</packageId>
+      <displayName>Gene Data Center</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3861825968</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>eclair155.genedatacenter</li>
+  </loadAfter>
+</ModMetaData>

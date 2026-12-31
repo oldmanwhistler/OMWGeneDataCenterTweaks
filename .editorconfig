@@ -1,0 +1,144 @@
+# Circinus Dev Suite house rules for a RimWorld mod
+#
+# Written once by add_csharp when the mod had no .editorconfig; it is yours
+# to edit and is never overwritten. The severities are read twice: the C#
+# server in the editor reports them, and dotnet format runs after a green
+# build and applies every fix at warning severity or above. So a rule is
+# warning only where its fix cannot change what the code does, and a rule
+# whose fix removes or rewrites a member stays at suggestion: the game and
+# Harmony reach members by name, which Roslyn cannot see.
+#
+# Unused usings (IDE0005) are found through a compiler diagnostic that is
+# only emitted in documentation mode. The scaffolded csproj sets
+# GenerateDocumentationFile with the file under obj/ and CS1591 silenced;
+# an older project needs the same three lines for the fixer to remove them.
+
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# The project files and the mod's XML: two spaces, as RimWorld's own Defs
+# and every csproj the SDK writes are indented.
+[*.{csproj,props,targets,xml}]
+indent_style = space
+indent_size = 2
+
+[*.cs]
+# Indentation: four spaces, as the game's decompiled source and the Mod.cs
+# stub are written. Line endings are left to the file (see the header).
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# Formatting rules with one right answer. IDE0055 is the formatter's own
+# diagnostic; dotnet format whitespace applies it, dotnet format style
+# does not, so a stray blank line is reported and never rewritten here.
+csharp_new_line_before_open_brace = all
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+dotnet_diagnostic.IDE0055.severity = suggestion
+
+# Applied by the fixers after a build: each of these leaves the compiled
+# assembly exactly as it was.
+# unnecessary using directive
+dotnet_diagnostic.IDE0005.severity = warning
+# cast the compiler already makes
+dotnet_diagnostic.IDE0004.severity = warning
+# code after a return or throw
+dotnet_diagnostic.IDE0035.severity = warning
+# "== true" on a bool
+dotnet_diagnostic.IDE0100.severity = warning
+# a discard that discards nothing
+dotnet_diagnostic.IDE0110.severity = warning
+
+# Suggestions: shown in the editor and to the agent by rule, never applied.
+# The null checks and coalescing rewrites change how a line reads, not what
+# it does, but they are the file's style to keep or change.
+# ?? over a null ternary
+dotnet_diagnostic.IDE0029.severity = suggestion
+# ?? over a null ternary (nullable)
+dotnet_diagnostic.IDE0030.severity = suggestion
+# ?. over an if null check
+dotnet_diagnostic.IDE0031.severity = suggestion
+# is null over ReferenceEquals
+dotnet_diagnostic.IDE0041.severity = suggestion
+# throw expression for a null check
+dotnet_diagnostic.IDE0270.severity = suggestion
+# default over default(T)
+dotnet_diagnostic.IDE0034.severity = suggestion
+# is not over !(x is)
+dotnet_diagnostic.IDE0083.severity = suggestion
+
+# Unused code, at suggestion on purpose. Harmony calls Prefix, Postfix and
+# Transpiler by name and passes __instance and ___field by name; the game
+# fills fields from XML and calls methods through reflection. Each of these
+# reads as unused to Roslyn, and the fix for each would remove it.
+# private member never used
+dotnet_diagnostic.IDE0051.severity = suggestion
+# private member never read
+dotnet_diagnostic.IDE0052.severity = suggestion
+# value assigned, never read
+dotnet_diagnostic.IDE0059.severity = suggestion
+# parameter never used
+dotnet_diagnostic.IDE0060.severity = suggestion
+
+# Left to the file. No severity means the editor keeps quiet and the fixers
+# leave the style alone: an imported mod keeps its own habits, and the agent
+# is told to match the file it is editing.
+# use var
+dotnet_diagnostic.IDE0007.severity = none
+# use explicit type
+dotnet_diagnostic.IDE0008.severity = none
+# remove this.
+dotnet_diagnostic.IDE0003.severity = none
+# add this.
+dotnet_diagnostic.IDE0009.severity = none
+# expression body for methods
+dotnet_diagnostic.IDE0022.severity = none
+# expression body for properties
+dotnet_diagnostic.IDE0025.severity = none
+# expression body for accessors
+dotnet_diagnostic.IDE0027.severity = none
+# braces on a one line if
+dotnet_diagnostic.IDE0011.severity = none
+
+# Rules that fight RimWorld's own conventions. A Def's fields are public and
+# filled from XML (never readonly, named as the XML names them); a Harmony
+# patch's parameters are named __instance, __result and ___field.
+# make field readonly
+dotnet_diagnostic.IDE0044.severity = none
+# naming rules
+dotnet_diagnostic.IDE1006.severity = none
+# do not declare visible instance fields
+dotnet_diagnostic.CA1051.severity = none
+# identifiers should not contain underscores
+dotnet_diagnostic.CA1707.severity = none
+# mark members as static
+dotnet_diagnostic.CA1822.severity = none
+# avoid uninstantiated internal classes
+dotnet_diagnostic.CA1812.severity = none
+
+# Naming for the common cases only, as suggestions: types and methods in
+# PascalCase, locals and parameters in camelCase. Fields are not named here
+# (Defs and patches, above), and interfaces are not made to start with I,
+# since the game's own do not always.
+dotnet_naming_rule.types_pascal.severity = suggestion
+dotnet_naming_rule.types_pascal.symbols = types
+dotnet_naming_rule.types_pascal.style = pascal_case
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_rule.methods_pascal.severity = suggestion
+dotnet_naming_rule.methods_pascal.symbols = methods
+dotnet_naming_rule.methods_pascal.style = pascal_case
+dotnet_naming_symbols.methods.applicable_kinds = method
+dotnet_naming_rule.locals_camel.severity = suggestion
+dotnet_naming_rule.locals_camel.symbols = locals
+dotnet_naming_rule.locals_camel.style = camel_case
+dotnet_naming_symbols.locals.applicable_kinds = local
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.camel_case.capitalization = camel_case

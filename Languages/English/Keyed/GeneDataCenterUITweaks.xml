@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GDCUI_SectionDigitizing>Digitizing</GDCUI_SectionDigitizing>
+  <GDCUI_SectionExtractors>Gene extractors</GDCUI_SectionExtractors>
+  <GDCUI_SectionRemoval>Removing this mod</GDCUI_SectionRemoval>
+  <GDCUI_SettingWorkPercent>Work time</GDCUI_SettingWorkPercent>
+  <GDCUI_SettingWorkPercentDesc>100% is Gene Data Center's own. At 0% a genepack is done as soon as the researcher reaches the keyboard. A higher value applies to jobs started afterwards.</GDCUI_SettingWorkPercentDesc>
+  <GDCUI_SettingReset>Reset</GDCUI_SettingReset>
+  <GDCUI_SettingMultiGene>Multi-gene genepacks</GDCUI_SettingMultiGene>
+  <GDCUI_MultiGeneDefaultAllowed>Follow Gene Data Center (now: allowed)</GDCUI_MultiGeneDefaultAllowed>
+  <GDCUI_MultiGeneDefaultIgnored>Follow Gene Data Center (now: ignored)</GDCUI_MultiGeneDefaultIgnored>
+  <GDCUI_MultiGeneAlwaysIgnore>Always ignore</GDCUI_MultiGeneAlwaysIgnore>
+  <GDCUI_MultiGeneAlwaysAllow>Always allow</GDCUI_MultiGeneAlwaysAllow>
+  <GDCUI_SettingMultiGeneDesc>Ignored packs are left out of the list and auto digitize. Queued ones wait in the queue.</GDCUI_SettingMultiGeneDesc>
+  <GDCUI_SettingDigitizedMessage>Message when a genepack is digitized</GDCUI_SettingDigitizedMessage>
+  <GDCUI_SettingExtractorIgnore>Ignore digitized genes</GDCUI_SettingExtractorIgnore>
+  <GDCUI_SettingExtractorIgnoreDesc>On a map with a gene data center, extractors take only genes that are not digitized. A pawn with none left is refused, or comes out without gene regrowth.</GDCUI_SettingExtractorIgnoreDesc>
+  <GDCUI_NoUndigitizedGenes>No genes left to digitize</GDCUI_NoUndigitizedGenes>
+  <GDCUI_ExtractorNothingNew>{PAWN_labelShort} has no genes left to digitize. The gene extractor took nothing.</GDCUI_ExtractorNothingNew>
+  <GDCUI_PrepareRemoval>Prepare for removing this mod</GDCUI_PrepareRemoval>
+  <GDCUI_PrepareRemovalDesc>Clears this save's genepack queue, filters and hidden genes, so it loads without errors once the mod is off. Digitized genes are kept.</GDCUI_PrepareRemovalDesc>
+  <GDCUI_PrepareRemovalNoGame>To remove this mod from a save, load the save and come back here.</GDCUI_PrepareRemovalNoGame>
+  <GDCUI_PrepareRemovalConfirm>Clear this save's genepack queue, filters and hidden genes?\n\nThe genepack being digitized carries on.</GDCUI_PrepareRemovalConfirm>
+  <GDCUI_PrepareRemovalDone>Queue, filters and hidden genes cleared.\n\nSave the game now, quit, and turn this mod off. If you open the genepack list or load the save again with the mod still on, press the button again.</GDCUI_PrepareRemovalDone>
+  <GDCUI_OpenQueueDesc>Open the genepack list to add more genepacks to this data center's queue.</GDCUI_OpenQueueDesc>
+  <GDCUI_SearchGene>gene name</GDCUI_SearchGene>
+  <GDCUI_Metabolism>Metabolism</GDCUI_Metabolism>
+  <GDCUI_Min>min</GDCUI_Min>
+  <GDCUI_Max>max</GDCUI_Max>
+  <GDCUI_To>to</GDCUI_To>
+  <GDCUI_ArchiteOnly>Archite genes only</GDCUI_ArchiteOnly>
+  <GDCUI_Showing>Showing {0} of {1}</GDCUI_Showing>
+  <GDCUI_ClearFilters>Clear filters</GDCUI_ClearFilters>
+  <GDCUI_Hidden>Hidden genes ({0})</GDCUI_Hidden>
+  <GDCUI_UnhideAll>Unhide all</GDCUI_UnhideAll>
+  <GDCUI_FindHidden>find a hidden gene</GDCUI_FindHidden>
+  <GDCUI_Hide>Hide</GDCUI_Hide>
+  <GDCUI_Unhide>Unhide</GDCUI_Unhide>
+  <GDCUI_ShowHidden>Show hidden in list</GDCUI_ShowHidden>
+  <GDCUI_Queue>Queue ({0})</GDCUI_Queue>
+  <GDCUI_ClearQueue>Clear queue</GDCUI_ClearQueue>
+  <GDCUI_Hint>Tick genepacks and queue them. Point at a gene for its details or to hide it.</GDCUI_Hint>
+  <GDCUI_NoMatch>No genepack matches the filters.</GDCUI_NoMatch>
+  <GDCUI_Digitizing>Digitizing now</GDCUI_Digitizing>
+  <GDCUI_Queued>Queued</GDCUI_Queued>
+  <GDCUI_TickAll>Select All Results</GDCUI_TickAll>
+  <GDCUI_Ticked>{0} ticked: {1} of work</GDCUI_Ticked>
+  <GDCUI_Add>Add {0} to queue</GDCUI_Add>
+</LanguageData>
